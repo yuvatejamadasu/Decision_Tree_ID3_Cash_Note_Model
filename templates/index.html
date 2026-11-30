@@ -1,0 +1,2011 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+
+    <meta charset="UTF-8">
+
+    <meta name="viewport"
+          content="width=device-width, initial-scale=1.0">
+
+    <title>
+        SecureVault | Banknote Authentication
+    </title>
+
+    <link rel="preconnect"
+          href="https://fonts.googleapis.com">
+
+    <link rel="preconnect"
+          href="https://fonts.gstatic.com"
+          crossorigin>
+
+    <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Space+Grotesk:wght@400;500;600;700&display=swap"
+          rel="stylesheet">
+
+
+    <style>
+
+        /* ==========================================
+           GLOBAL VARIABLES
+        ========================================== */
+
+        :root {
+
+            --background: #080d16;
+
+            --surface: #111a29;
+
+            --surface-light: #172337;
+
+            --border: rgba(255,255,255,0.08);
+
+            --text: #f4f7fc;
+
+            --muted: #8996ad;
+
+            --green: #38d9a9;
+
+            --green-dark: #102d2a;
+
+            --gold: #d6b56d;
+
+            --red: #ff6678;
+
+        }
+
+
+        /* ==========================================
+           RESET
+        ========================================== */
+
+        * {
+
+            margin: 0;
+
+            padding: 0;
+
+            box-sizing: border-box;
+
+        }
+
+
+        body {
+
+            font-family: "DM Sans", sans-serif;
+
+            background: var(--background);
+
+            color: var(--text);
+
+            min-height: 100vh;
+
+        }
+
+
+        /* ==========================================
+           BACKGROUND EFFECT
+        ========================================== */
+
+        body::before {
+
+            content: "";
+
+            position: fixed;
+
+            width: 600px;
+
+            height: 600px;
+
+            top: -250px;
+
+            right: -150px;
+
+            background: radial-gradient(
+
+                circle,
+
+                rgba(56,217,169,0.08),
+
+                transparent 70%
+
+            );
+
+            pointer-events: none;
+
+            z-index: -1;
+
+        }
+
+
+        /* ==========================================
+           NAVBAR
+        ========================================== */
+
+        .navbar {
+
+            width: 100%;
+
+            border-bottom: 1px solid var(--border);
+
+            background: rgba(8,13,22,0.85);
+
+            backdrop-filter: blur(20px);
+
+        }
+
+
+        .nav-container {
+
+            max-width: 1250px;
+
+            margin: auto;
+
+            padding: 20px 30px;
+
+            display: flex;
+
+            align-items: center;
+
+            justify-content: space-between;
+
+        }
+
+
+        .brand {
+
+            display: flex;
+
+            align-items: center;
+
+            gap: 13px;
+
+        }
+
+
+        .brand-icon {
+
+            width: 45px;
+
+            height: 45px;
+
+            border-radius: 12px;
+
+            display: flex;
+
+            align-items: center;
+
+            justify-content: center;
+
+            background: #102d2a;
+
+            border: 1px solid rgba(
+
+                56,
+
+                217,
+
+                169,
+
+                0.25
+
+            );
+
+            color: var(--green);
+
+            font-size: 25px;
+
+        }
+
+
+        .brand-name {
+
+            font-family: "Space Grotesk", sans-serif;
+
+            font-size: 21px;
+
+            font-weight: 700;
+
+        }
+
+
+        .brand-name span {
+
+            color: var(--green);
+
+        }
+
+
+        .brand-subtitle {
+
+            color: var(--muted);
+
+            font-size: 10px;
+
+            letter-spacing: 1.5px;
+
+            margin-top: 4px;
+
+            text-transform: uppercase;
+
+        }
+
+
+        .nav-status {
+
+            display: flex;
+
+            align-items: center;
+
+            gap: 9px;
+
+            padding: 10px 15px;
+
+            background: var(--surface);
+
+            border: 1px solid var(--border);
+
+            border-radius: 30px;
+
+            color: var(--muted);
+
+            font-size: 11px;
+
+        }
+
+
+        .status-dot {
+
+            width: 7px;
+
+            height: 7px;
+
+            border-radius: 50%;
+
+            background: var(--green);
+
+            box-shadow: 0 0 10px var(--green);
+
+        }
+
+
+        /* ==========================================
+           MAIN CONTAINER
+        ========================================== */
+
+        .container {
+
+            max-width: 1250px;
+
+            margin: auto;
+
+            padding: 55px 30px;
+
+        }
+
+
+        /* ==========================================
+           HERO SECTION
+        ========================================== */
+
+        .hero {
+
+            margin-bottom: 45px;
+
+        }
+
+
+        .hero-tag {
+
+            display: inline-block;
+
+            padding: 9px 15px;
+
+            border-radius: 30px;
+
+            background: rgba(
+
+                56,
+
+                217,
+
+                169,
+
+                0.08
+
+            );
+
+            border: 1px solid rgba(
+
+                56,
+
+                217,
+
+                169,
+
+                0.15
+
+            );
+
+            color: var(--green);
+
+            font-size: 11px;
+
+            font-weight: 700;
+
+            letter-spacing: 1.5px;
+
+            margin-bottom: 22px;
+
+        }
+
+
+        .hero h1 {
+
+            font-family: "Space Grotesk", sans-serif;
+
+            font-size: clamp(36px, 5vw, 58px);
+
+            line-height: 1.1;
+
+            letter-spacing: -2px;
+
+            margin-bottom: 20px;
+
+        }
+
+
+        .hero h1 span {
+
+            color: var(--green);
+
+        }
+
+
+        .hero p {
+
+            color: var(--muted);
+
+            max-width: 650px;
+
+            font-size: 14px;
+
+            line-height: 1.9;
+
+        }
+
+
+        /* ==========================================
+           DASHBOARD GRID
+        ========================================== */
+
+        .dashboard {
+
+            display: grid;
+
+            grid-template-columns: 1.1fr 0.9fr;
+
+            gap: 25px;
+
+            align-items: stretch;
+
+        }
+
+
+        /* ==========================================
+           CARD
+        ========================================== */
+
+        .card {
+
+            background: linear-gradient(
+
+                145deg,
+
+                rgba(23,35,55,0.95),
+
+                rgba(14,22,36,0.95)
+
+            );
+
+            border: 1px solid var(--border);
+
+            border-radius: 20px;
+
+            padding: 30px;
+
+            box-shadow: 0 20px 60px rgba(
+
+                0,
+
+                0,
+
+                0,
+
+                0.15
+
+            );
+
+        }
+
+
+        .card-header {
+
+            display: flex;
+
+            align-items: flex-start;
+
+            justify-content: space-between;
+
+            gap: 15px;
+
+            margin-bottom: 30px;
+
+        }
+
+
+        .card-title {
+
+            font-family: "Space Grotesk", sans-serif;
+
+            font-size: 22px;
+
+            font-weight: 600;
+
+        }
+
+
+        .card-description {
+
+            margin-top: 9px;
+
+            color: var(--muted);
+
+            font-size: 12px;
+
+            line-height: 1.8;
+
+        }
+
+
+        .step-badge {
+
+            color: var(--gold);
+
+            border: 1px solid rgba(
+
+                214,
+
+                181,
+
+                109,
+
+                0.2
+
+            );
+
+            background: rgba(
+
+                214,
+
+                181,
+
+                109,
+
+                0.06
+
+            );
+
+            padding: 9px 13px;
+
+            border-radius: 8px;
+
+            font-size: 10px;
+
+            font-weight: 700;
+
+            letter-spacing: 1px;
+
+        }
+
+
+        /* ==========================================
+           INPUT FIELDS
+        ========================================== */
+
+        .input-grid {
+
+            display: grid;
+
+            grid-template-columns: repeat(2, 1fr);
+
+            gap: 22px;
+
+        }
+
+
+        .form-group {
+
+            display: flex;
+
+            flex-direction: column;
+
+            gap: 10px;
+
+        }
+
+
+        .form-group label {
+
+            font-size: 12px;
+
+            font-weight: 600;
+
+            color: #c5cedd;
+
+        }
+
+
+        .input-wrapper input {
+
+            width: 100%;
+
+            padding: 15px 16px;
+
+            background: #0a1220;
+
+            border: 1px solid #25334a;
+
+            border-radius: 11px;
+
+            color: var(--text);
+
+            font-size: 15px;
+
+            font-family: "DM Sans", sans-serif;
+
+            outline: none;
+
+            transition: 0.25s ease;
+
+        }
+
+
+        .input-wrapper input::placeholder {
+
+            color: #526078;
+
+        }
+
+
+        .input-wrapper input:focus {
+
+            border-color: var(--green);
+
+            box-shadow: 0 0 0 3px rgba(
+
+                56,
+
+                217,
+
+                169,
+
+                0.08
+
+            );
+
+        }
+
+
+        .input-hint {
+
+            color: #65738b;
+
+            font-size: 10px;
+
+            line-height: 1.6;
+
+        }
+
+
+        /* ==========================================
+           ANALYZE BUTTON
+        ========================================== */
+
+        .analyze-btn {
+
+            width: 100%;
+
+            margin-top: 30px;
+
+            padding: 17px 20px;
+
+            border: none;
+
+            border-radius: 12px;
+
+            background: linear-gradient(
+
+                135deg,
+
+                #38d9a9,
+
+                #20b88a
+
+            );
+
+            color: #061610;
+
+            font-size: 14px;
+
+            font-weight: 700;
+
+            font-family: "DM Sans", sans-serif;
+
+            cursor: pointer;
+
+            display: flex;
+
+            align-items: center;
+
+            justify-content: center;
+
+            gap: 12px;
+
+            transition: 0.25s ease;
+
+        }
+
+
+        .analyze-btn:hover {
+
+            transform: translateY(-2px);
+
+            box-shadow: 0 10px 30px rgba(
+
+                56,
+
+                217,
+
+                169,
+
+                0.2
+
+            );
+
+        }
+
+
+        .analyze-btn:disabled {
+
+            opacity: 0.6;
+
+            cursor: wait;
+
+        }
+
+
+        .btn-arrow {
+
+            font-size: 18px;
+
+        }
+
+
+        /* ==========================================
+           RESULT CARD
+        ========================================== */
+
+        .result-card {
+
+            display: flex;
+
+            flex-direction: column;
+
+            justify-content: center;
+
+            align-items: center;
+
+            text-align: center;
+
+            min-height: 450px;
+
+        }
+
+
+        .result-icon {
+
+            width: 90px;
+
+            height: 90px;
+
+            border-radius: 50%;
+
+            display: flex;
+
+            align-items: center;
+
+            justify-content: center;
+
+            font-size: 38px;
+
+            margin-bottom: 25px;
+
+        }
+
+
+        .result-icon.neutral {
+
+            color: var(--gold);
+
+            background: rgba(
+
+                214,
+
+                181,
+
+                109,
+
+                0.08
+
+            );
+
+            border: 1px solid rgba(
+
+                214,
+
+                181,
+
+                109,
+
+                0.2
+
+            );
+
+        }
+
+
+        .result-icon.genuine {
+
+            color: var(--green);
+
+            background: #102d2a;
+
+            border: 1px solid rgba(
+
+                56,
+
+                217,
+
+                169,
+
+                0.25
+
+            );
+
+        }
+
+
+        .result-icon.forged {
+
+            color: var(--red);
+
+            background: #321b27;
+
+            border: 1px solid rgba(
+
+                255,
+
+                102,
+
+                120,
+
+                0.25
+
+            );
+
+        }
+
+
+        .result-icon.unknown {
+
+            color: var(--gold);
+
+            background: rgba(
+
+                214,
+
+                181,
+
+                109,
+
+                0.08
+
+            );
+
+        }
+
+
+        .result-label {
+
+            color: var(--muted);
+
+            font-size: 11px;
+
+            letter-spacing: 2px;
+
+            text-transform: uppercase;
+
+            margin-bottom: 15px;
+
+        }
+
+
+        .result-title {
+
+            font-family: "Space Grotesk", sans-serif;
+
+            font-size: 30px;
+
+            font-weight: 700;
+
+            letter-spacing: -1px;
+
+            margin-bottom: 15px;
+
+        }
+
+
+        .result-title.genuine {
+
+            color: var(--green);
+
+        }
+
+
+        .result-title.forged {
+
+            color: var(--red);
+
+        }
+
+
+        .result-title.unknown {
+
+            color: var(--gold);
+
+        }
+
+
+        .result-description {
+
+            max-width: 310px;
+
+            color: var(--muted);
+
+            font-size: 13px;
+
+            line-height: 1.8;
+
+        }
+
+
+        .result-divider {
+
+            width: 100%;
+
+            height: 1px;
+
+            background: var(--border);
+
+            margin: 30px 0;
+
+        }
+
+
+        /* ==========================================
+           PROBABILITY
+        ========================================== */
+
+        .confidence-box {
+
+            width: 100%;
+
+            text-align: left;
+
+        }
+
+
+        .confidence-header {
+
+            display: flex;
+
+            justify-content: space-between;
+
+            align-items: center;
+
+            margin-bottom: 12px;
+
+        }
+
+
+        .confidence-header span:first-child {
+
+            color: var(--muted);
+
+            font-size: 12px;
+
+        }
+
+
+        .confidence-value {
+
+            color: var(--green);
+
+            font-size: 17px;
+
+            font-weight: 700;
+
+        }
+
+
+        .progress-track {
+
+            width: 100%;
+
+            height: 7px;
+
+            background: #25334a;
+
+            border-radius: 10px;
+
+            overflow: hidden;
+
+        }
+
+
+        .progress-fill {
+
+            height: 100%;
+
+            background: linear-gradient(
+
+                90deg,
+
+                #20b88a,
+
+                #38d9a9
+
+            );
+
+            border-radius: 10px;
+
+        }
+
+
+        /* ==========================================
+           PROBABILITY DETAILS
+        ========================================== */
+
+        .probability-list {
+
+            width: 100%;
+
+            margin-top: 20px;
+
+            text-align: left;
+
+        }
+
+
+        .probability-row {
+
+            display: flex;
+
+            justify-content: space-between;
+
+            color: var(--muted);
+
+            font-size: 12px;
+
+            padding: 8px 0;
+
+        }
+
+
+        /* ==========================================
+           ERROR MESSAGE
+        ========================================== */
+
+        .error-message {
+
+            width: 100%;
+
+            padding: 14px;
+
+            margin-top: 20px;
+
+            border-radius: 10px;
+
+            color: var(--red);
+
+            background: rgba(
+
+                255,
+
+                102,
+
+                120,
+
+                0.08
+
+            );
+
+            border: 1px solid rgba(
+
+                255,
+
+                102,
+
+                120,
+
+                0.2
+
+            );
+
+            font-size: 12px;
+
+            text-align: left;
+
+        }
+
+
+        /* ==========================================
+           MODEL INFORMATION
+        ========================================== */
+
+        .model-section {
+
+            margin-top: 30px;
+
+            display: grid;
+
+            grid-template-columns: repeat(3, 1fr);
+
+            gap: 20px;
+
+        }
+
+
+        .model-item {
+
+            padding: 23px;
+
+            border: 1px solid var(--border);
+
+            border-radius: 15px;
+
+            background: rgba(
+
+                17,
+
+                26,
+
+                41,
+
+                0.7
+
+            );
+
+        }
+
+
+        .model-item-label {
+
+            color: var(--muted);
+
+            font-size: 11px;
+
+            margin-bottom: 12px;
+
+        }
+
+
+        .model-item-value {
+
+            font-family: "Space Grotesk", sans-serif;
+
+            font-size: 19px;
+
+            font-weight: 600;
+
+        }
+
+
+        .model-item-value span {
+
+            color: var(--green);
+
+        }
+
+
+        /* ==========================================
+           DISCLAIMER
+        ========================================== */
+
+        .disclaimer {
+
+            margin-top: 30px;
+
+            padding: 18px 20px;
+
+            border: 1px solid rgba(
+
+                214,
+
+                181,
+
+                109,
+
+                0.12
+
+            );
+
+            background: rgba(
+
+                214,
+
+                181,
+
+                109,
+
+                0.03
+
+            );
+
+            border-radius: 12px;
+
+            color: #8c98ac;
+
+            font-size: 11px;
+
+            line-height: 1.8;
+
+        }
+
+
+        .disclaimer strong {
+
+            color: var(--gold);
+
+        }
+
+
+        /* ==========================================
+           FOOTER
+        ========================================== */
+
+        footer {
+
+            margin-top: 50px;
+
+            padding: 25px 0;
+
+            border-top: 1px solid var(--border);
+
+            display: flex;
+
+            justify-content: space-between;
+
+            align-items: center;
+
+            gap: 15px;
+
+            color: var(--muted);
+
+            font-size: 11px;
+
+        }
+
+
+        footer span {
+
+            color: var(--green);
+
+        }
+
+
+        .developer-name {
+
+            color: var(--text);
+
+            font-weight: 600;
+
+        }
+
+
+        /* ==========================================
+           RESPONSIVE DESIGN
+        ========================================== */
+
+        @media (max-width: 900px) {
+
+            .dashboard {
+
+                grid-template-columns: 1fr;
+
+            }
+
+        }
+
+
+        @media (max-width: 600px) {
+
+            .nav-container {
+
+                padding: 15px 18px;
+
+            }
+
+            .brand-name {
+
+                font-size: 18px;
+
+            }
+
+            .nav-status {
+
+                font-size: 9px;
+
+                padding: 8px;
+
+            }
+
+            .container {
+
+                padding: 35px 18px;
+
+            }
+
+            .hero h1 {
+
+                letter-spacing: -1px;
+
+            }
+
+            .card {
+
+                padding: 22px;
+
+            }
+
+            .input-grid {
+
+                grid-template-columns: 1fr;
+
+            }
+
+            .model-section {
+
+                grid-template-columns: 1fr;
+
+            }
+
+            footer {
+
+                flex-direction: column;
+
+                align-items: flex-start;
+
+            }
+
+        }
+
+    </style>
+
+</head>
+
+
+<body>
+
+
+<!-- ==========================================
+     NAVBAR
+========================================== -->
+
+<nav class="navbar">
+
+    <div class="nav-container">
+
+
+        <div class="brand">
+
+
+            <div class="brand-icon">
+
+                ◈
+
+            </div>
+
+
+            <div>
+
+
+                <div class="brand-name">
+
+                    Secure<span>Vault</span>
+
+                </div>
+
+
+                <div class="brand-subtitle">
+
+                    Currency Intelligence
+
+                </div>
+
+
+            </div>
+
+
+        </div>
+
+
+
+        <div class="nav-status">
+
+            <span class="status-dot"></span>
+
+            MODEL ACTIVE
+
+        </div>
+
+
+    </div>
+
+</nav>
+
+
+
+<!-- ==========================================
+     MAIN CONTENT
+========================================== -->
+
+<main class="container">
+
+
+    <!-- HERO SECTION -->
+
+    <section class="hero">
+
+
+        <div class="hero-tag">
+
+            ◈ Intelligent Currency Security
+
+        </div>
+
+
+
+        <h1>
+
+            Banknote
+
+            <span>Authentication</span>
+
+            System
+
+        </h1>
+
+
+
+        <p>
+
+            Analyze banknote characteristics using an
+            entropy-based Decision Tree classifier.
+            Enter the extracted image features to identify
+            whether a banknote is genuine or forged.
+
+        </p>
+
+
+    </section>
+
+
+
+    <!-- DASHBOARD -->
+
+    <section class="dashboard">
+
+
+        <!-- INPUT CARD -->
+
+        <div class="card">
+
+
+            <div class="card-header">
+
+
+                <div>
+
+
+                    <h2 class="card-title">
+
+                        Banknote Analysis
+
+                    </h2>
+
+
+
+                    <p class="card-description">
+
+                        Enter the four numerical features
+                        extracted from the banknote image.
+
+                    </p>
+
+
+                </div>
+
+
+
+                <div class="step-badge">
+
+                    STEP 01
+
+                </div>
+
+
+            </div>
+
+
+
+            <!-- FORM -->
+
+            <form method="POST"
+                  action="/"
+                  id="predictionForm">
+
+
+                <div class="input-grid">
+
+
+                    {% for feature in features %}
+
+
+                    <div class="form-group">
+
+
+                        <label for="{{ feature }}">
+
+                            {{ feature }}
+
+                        </label>
+
+
+
+                        <div class="input-wrapper">
+
+
+                            <input
+
+                                type="number"
+
+                                step="any"
+
+                                id="{{ feature }}"
+
+                                name="{{ feature }}"
+
+                                placeholder="Enter {{ feature }}"
+
+                                value="{{ input_values.get(feature, '') }}"
+
+                                required
+
+                            >
+
+
+                        </div>
+
+
+
+                        <div class="input-hint">
+
+                            {{ descriptions.get(feature, "Numerical banknote feature.") }}
+
+                        </div>
+
+
+                    </div>
+
+
+                    {% endfor %}
+
+
+                </div>
+
+
+
+                <!-- SUBMIT BUTTON -->
+
+                <button
+
+                    type="submit"
+
+                    class="analyze-btn"
+
+                    id="analyzeButton"
+
+                >
+
+
+                    Analyze Banknote
+
+
+                    <span class="btn-arrow">
+
+                        →
+
+                    </span>
+
+
+                </button>
+
+
+            </form>
+
+
+        </div>
+
+
+
+        <!-- RESULT CARD -->
+
+        <div class="card result-card">
+
+
+            {% if prediction %}
+
+
+
+                <div class="result-icon {{ prediction.status }}">
+
+                    {{ prediction.icon }}
+
+                </div>
+
+
+
+                <div class="result-label">
+
+                    Authentication Result
+
+                </div>
+
+
+
+                <h2 class="result-title {{ prediction.status }}">
+
+                    {{ prediction.label }}
+
+                </h2>
+
+
+
+                <p class="result-description">
+
+                    {{ prediction.description }}
+
+                </p>
+
+
+
+                {% if prediction_confidence is not none %}
+
+
+
+                    <div class="result-divider"></div>
+
+
+
+                    <div class="confidence-box">
+
+
+                        <div class="confidence-header">
+
+
+                            <span>
+
+                                Prediction Probability
+
+                            </span>
+
+
+
+                            <span class="confidence-value">
+
+                                {{ prediction_confidence }}%
+
+                            </span>
+
+
+                        </div>
+
+
+
+                        <div class="progress-track">
+
+
+                            <div
+
+                                class="progress-fill"
+
+                                style="width: {{ prediction_confidence }}%;"
+
+                            >
+
+                            </div>
+
+
+                        </div>
+
+
+                    </div>
+
+
+
+                    {% if result_probabilities %}
+
+
+
+                        <div class="probability-list">
+
+
+                            {% for item in result_probabilities %}
+
+
+                                <div class="probability-row">
+
+
+                                    <span>
+
+                                        {{ item.name }}
+
+                                    </span>
+
+
+
+                                    <span>
+
+                                        {{ item.value }}%
+
+                                    </span>
+
+
+                                </div>
+
+
+                            {% endfor %}
+
+
+                        </div>
+
+
+
+                    {% endif %}
+
+
+
+                {% endif %}
+
+
+
+            {% else %}
+
+
+
+                <div class="result-icon neutral">
+
+                    ◈
+
+                </div>
+
+
+
+                <div class="result-label">
+
+                    Authentication Result
+
+                </div>
+
+
+
+                <h2 class="result-title">
+
+                    Awaiting Analysis
+
+                </h2>
+
+
+
+                <p class="result-description">
+
+                    Your authentication result will
+                    appear here after you submit
+                    the banknote features.
+
+                </p>
+
+
+
+                <div class="result-divider"></div>
+
+
+
+                <div class="confidence-box">
+
+
+                    <div class="confidence-header">
+
+
+                        <span>
+
+                            Model Status
+
+                        </span>
+
+
+
+                        <span class="confidence-value">
+
+                            Ready
+
+                        </span>
+
+
+                    </div>
+
+
+
+                    <div class="progress-track">
+
+
+                        <div
+
+                            class="progress-fill"
+
+                            style="width: 100%;"
+
+                        >
+
+                        </div>
+
+
+                    </div>
+
+
+                </div>
+
+
+
+            {% endif %}
+
+
+
+            <!-- ERROR -->
+
+            {% if error %}
+
+
+
+                <div class="error-message">
+
+                    {{ error }}
+
+                </div>
+
+
+
+            {% endif %}
+
+
+
+        </div>
+
+
+    </section>
+
+
+
+    <!-- MODEL INFORMATION -->
+
+    <section class="model-section">
+
+
+
+        <div class="model-item">
+
+
+            <div class="model-item-label">
+
+                Algorithm
+
+            </div>
+
+
+
+            <div class="model-item-value">
+
+                Decision <span>Tree</span>
+
+            </div>
+
+
+        </div>
+
+
+
+        <div class="model-item">
+
+
+            <div class="model-item-label">
+
+                Splitting Criterion
+
+            </div>
+
+
+
+            <div class="model-item-value">
+
+                <span>Entropy</span>
+
+            </div>
+
+
+        </div>
+
+
+
+        <div class="model-item">
+
+
+            <div class="model-item-label">
+
+                Classification Type
+
+            </div>
+
+
+
+            <div class="model-item-value">
+
+                Binary <span>Classification</span>
+
+            </div>
+
+
+        </div>
+
+
+
+    </section>
+
+
+
+    <!-- DISCLAIMER -->
+
+    <div class="disclaimer">
+
+
+        <strong>Important Notice:</strong>
+
+
+        This application provides predictions based on
+        a Machine Learning model trained on historical
+        banknote data. Predictions are not a guarantee
+        of authenticity. Physical currency verification
+        requires appropriate security checks.
+
+
+    </div>
+
+
+
+    <!-- FOOTER -->
+
+    <footer>
+
+
+
+        <div>
+
+
+            © 2026 SecureVault
+
+
+            <span>|</span>
+
+
+            Banknote Authentication System
+
+
+        </div>
+
+
+
+        <div>
+
+
+            Developed by
+
+
+            <span class="developer-name">
+
+                M. Yuva Teja
+
+            </span>
+
+
+        </div>
+
+
+
+    </footer>
+
+
+
+</main>
+
+
+
+<!-- ==========================================
+     JAVASCRIPT
+========================================== -->
+
+<script>
+
+
+    const form = document.getElementById(
+        "predictionForm"
+    );
+
+
+    const button = document.getElementById(
+        "analyzeButton"
+    );
+
+
+    form.addEventListener(
+        "submit",
+
+        function () {
+
+
+            button.disabled = true;
+
+
+            button.innerHTML = `
+
+                Analyzing Banknote
+
+                <span class="btn-arrow">
+
+                    ...
+
+                </span>
+
+            `;
+
+
+        }
+
+    );
+
+
+</script>
+
+
+</body>
+
+</html>
